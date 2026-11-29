@@ -8,7 +8,8 @@ import { ArtistCard } from './parts';
 export default function Favorites() {
   const { data, error, loading, reload } = useApi<{ artists: Artist[] }>('/artists');
   const favs = getFavorites();
-  const list = (data?.artists || []).filter((a) => favs.includes(a.id));
+  const favsSet = new Set(favs);
+  const list = (data?.artists || []).filter((a) => favsSet.has(a.id));
   return (
     <div>
       <PageHead back="/perfil" title="Artistas favoritos" subtitle="Salvos neste aparelho." />

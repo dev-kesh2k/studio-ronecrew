@@ -145,11 +145,11 @@ export async function sendReminders() {
     include: reminderInclude,
     take: 50,
   });
-  for (const b of list) {
+  await Promise.all(Array.from(list, async (b) => {
     // Marca antes de enviar: se houver 2 réplicas, só uma pega o agendamento.
     const claimed = await prisma.booking.updateMany({ where: { id: b.id, reminderSentAt: null }, data: { reminderSentAt: new Date() } });
     if (claimed.count) await sendWhatsApp(b.clientPhone, clientMessage('reminder', b, s), 'reminder', s);
-  }
+  }));
   return list.length;
 }
 

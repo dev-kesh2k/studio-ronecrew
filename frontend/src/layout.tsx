@@ -29,7 +29,7 @@ export function Logo({ compact }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-3">
       {config?.logoVersion ? (
-        <img src={`${API_BASE}/logo?v=${config.logoVersion}`} alt="" className={`${size} shrink-0 rounded-xl object-contain`} />
+        <img loading="lazy" src={`${API_BASE}/logo?v=${config.logoVersion}`} alt="" className={`${size} shrink-0 rounded-xl object-contain`} />
       ) : (
       <svg viewBox="0 0 512 512" className={compact ? 'h-10 w-10' : 'h-12 w-12'} aria-hidden>
         <rect width="512" height="512" rx="112" fill="#17171A" />
