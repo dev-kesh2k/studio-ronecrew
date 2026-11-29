@@ -59,9 +59,9 @@ export async function createBooking(data, payments = []) {
       throw new HttpError(409, 'Esse horário acabou de ser reservado. Escolha outro.');
     }
     const booking = await tx.booking.create({ data });
-    for (const p of payments) {
+    await Promise.all((payments).map(async (p) => {
       await tx.payment.create({ data: { ...p, bookingId: booking.id, day: todayStr() } });
-    }
+    }));
     return booking;
   });
 }

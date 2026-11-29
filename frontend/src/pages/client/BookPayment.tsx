@@ -203,7 +203,7 @@ export default function BookPayment() {
             <div className="mt-3">
               {ref ? (
                 <div className="card flex items-center gap-3 p-3">
-                  <img src={ref} alt="Referência" className="h-16 w-16 rounded-xl object-cover" />
+                  <img loading="lazy" src={ref} alt="Referência" className="h-16 w-16 rounded-xl object-cover" />
                   <p className="min-w-0 flex-1 text-sm text-soft">Referência anexada</p>
                   <button className="icon-btn h-11 w-11" aria-label="Remover referência" onClick={() => setRef(null)}>
                     <Trash2 size={18} />

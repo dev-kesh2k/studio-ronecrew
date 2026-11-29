@@ -23,7 +23,7 @@ export function RefThumb({ id, phone }: { id: string; phone?: string }) {
   }, [id, phone]);
   return (
     <a href={url || undefined} target="_blank" rel="noreferrer" className="block aspect-square overflow-hidden rounded-[14px] bg-surface2">
-      {url && <img src={url} alt="Referência" className="h-full w-full object-cover" />}
+      {url && <img loading="lazy" src={url} alt="Referência" className="h-full w-full object-cover" />}
     </a>
   );
 }
