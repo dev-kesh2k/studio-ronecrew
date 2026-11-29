@@ -104,7 +104,7 @@ export function Avatar({ name, size = 'md', accent, src }: { name: string; size?
     size === 'lg'
       ? `h-14 w-14 text-lg min-[380px]:h-[72px] min-[380px]:w-[72px] min-[380px]:text-2xl ${accent ? 'rounded-full' : 'rounded-2xl min-[380px]:rounded-[20px]'}`
       : size === 'sm' ? 'h-11 w-11 text-sm rounded-xl' : 'h-14 w-14 text-lg rounded-2xl';
-  if (src && !failed) return <img src={src} alt={name} onError={() => setFailed(true)} className={`shrink-0 bg-surface2 object-cover ${s}`} />;
+  if (src && !failed) return <img loading="lazy" src={src} alt={name} onError={() => setFailed(true)} className={`shrink-0 bg-surface2 object-cover ${s}`} />;
   return (
     <div className={`flex shrink-0 items-center justify-center font-bold ${s} ${accent ? 'bg-accent text-bg' : 'bg-surface2 text-ink'}`}>
       {initials(name)}
@@ -135,7 +135,7 @@ export const SERVICE_ICON_KEYS = Object.keys(SERVICE_ICONS);
 export function ServiceIcon({ icon, active = true, size = 'md', photo }: { icon: string; active?: boolean; size?: 'sm' | 'md'; photo?: string }) {
   const I = SERVICE_ICONS[icon] || Spline;
   const box = size === 'sm' ? 'h-12 w-12 rounded-xl' : 'h-12 w-12 rounded-[14px] min-[380px]:h-14 min-[380px]:w-14';
-  if (photo) return <img src={photo} alt="" className={`shrink-0 bg-surface2 object-cover ${box} ${active ? '' : 'opacity-50'}`} />;
+  if (photo) return <img loading="lazy" src={photo} alt="" className={`shrink-0 bg-surface2 object-cover ${box} ${active ? '' : 'opacity-50'}`} />;
   return (
     <div className={`flex shrink-0 items-center justify-center ${box} ${active ? 'stripes text-accent' : 'bg-surface2 text-muted'}`}>
       <I size={24} fill={icon === 'diamond' && active ? 'currentColor' : 'none'} />
@@ -342,7 +342,7 @@ export function Lightbox({
         </button>
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center p-4">
-        <img src={urls[index]} alt="" className="h-full w-full object-contain" />
+        <img loading="lazy" src={urls[index]} alt="" className="h-full w-full object-contain" />
         {count > 1 && (
           <>
             <button className="icon-btn absolute left-3 top-1/2 -translate-y-1/2 bg-bg/80" aria-label="Foto anterior" onClick={() => go(-1)}>
