@@ -267,7 +267,7 @@ export default function Team() {
               <div className="grid grid-cols-4 gap-2">
                 {current.photos.map((p) => (
                   <div key={p} className="relative aspect-square overflow-hidden rounded-[14px] bg-surface2">
-                    <img src={photoUrl(p)} alt="" className="h-full w-full object-cover" />
+                    <img loading="lazy" src={photoUrl(p)} alt="" className="h-full w-full object-cover" />
                     <button className="absolute right-1 top-1 flex h-9 w-9 items-center justify-center rounded-full bg-bg/80" aria-label="Remover foto" onClick={() => delPhoto(p)}>
                       <Trash2 size={16} />
                     </button>

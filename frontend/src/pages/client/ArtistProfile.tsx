@@ -54,7 +54,7 @@ export default function ArtistProfile() {
     <FullPage footer={footer}>
       <div className="relative -mx-6 -mt-[max(2.25rem,env(safe-area-inset-top))] md:mx-0 md:mt-0">
         <div className="stripes relative h-[clamp(14rem,62vw,22rem)] overflow-hidden md:rounded-[24px]">
-          {a.photos[0] && <img src={photoUrl(a.photos[0])} alt={`Trabalho de ${a.name}`} className="h-full w-full object-cover" />}
+          {a.photos[0] && <img loading="lazy" src={photoUrl(a.photos[0])} alt={`Trabalho de ${a.name}`} className="h-full w-full object-cover" />}
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-bg/90" />
         </div>
         <div className="absolute inset-x-0 top-0 flex justify-between px-6 pt-[max(1.5rem,env(safe-area-inset-top))] md:pt-5">

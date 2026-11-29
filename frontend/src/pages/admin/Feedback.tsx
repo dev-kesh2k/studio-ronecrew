@@ -161,7 +161,7 @@ export default function AdminFeedback() {
           {data.comments.length === 0 && <Empty icon={MessageCircle} title="Nenhum comentário na galeria" />}
           {data.comments.map((c) => (
             <div key={c.id} className="card flex gap-4 p-4">
-              <img src={photoUrl(c.photo.id)} alt="" className="h-16 w-16 shrink-0 rounded-xl bg-surface2 object-cover" />
+              <img loading="lazy" src={photoUrl(c.photo.id)} alt="" className="h-16 w-16 shrink-0 rounded-xl bg-surface2 object-cover" />
               <div className="min-w-0 flex-1">
                 <p className="font-bold">
                   {c.name} <span className="text-sm font-normal text-muted">· {c.phone}</span>

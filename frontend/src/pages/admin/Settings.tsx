@@ -226,7 +226,7 @@ export default function Settings() {
           <Field label="Logo do app" hint="Aparece no topo do app e na tela de login do estúdio.">
             <div className="flex items-center gap-4">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-surface2">
-                {s.logoVersion ? <img src={`${API_BASE}/logo?v=${s.logoVersion}`} alt="Logo" className="h-full w-full object-contain" /> : <span className="text-sm text-muted">Padrão</span>}
+                {s.logoVersion ? <img loading="lazy" src={`${API_BASE}/logo?v=${s.logoVersion}`} alt="Logo" className="h-full w-full object-contain" /> : <span className="text-sm text-muted">Padrão</span>}
               </div>
               <label className="btn-secondary cursor-pointer">
                 {s.logoVersion ? 'Trocar logo' : 'Enviar logo'}
